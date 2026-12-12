@@ -1,0 +1,22 @@
+<resources>
+    <string name="foreign_scope">其他工作资料</string>
+    <string name="foreign_title">此资料由其他应用管理</string>
+    <string name="foreign_hint">Cage 不会接管现有工作资料。</string>
+    <string name="close">关闭</string>
+    <string name="created_title">工作资料已创建</string>
+    <string name="created_hint">在工作版 Cage 中核验网络、添加应用和挂载目录。</string>
+    <string name="open_work">打开工作版 Cage</string>
+    <string name="waiting_title">正在启动工作资料</string>
+    <string name="waiting_hint">等待 Android 完成配置。工作版 Cage 启动后可以设置网络。</string>
+    <string name="recheck">重新检查</string>
+    <string name="start_title">独立的应用空间</string>
+    <string name="start_hint">使用 Android 工作资料。同一个应用可单独安装，个人文件和登录状态留在原空间。</string>
+    <string name="create_profile">创建工作资料</string>
+    <string name="unavailable_title">工作资料不可用</string>
+    <string name="unavailable_hint">请检查设备是否支持工作资料，或开启已暂停的工作资料。Cage 不会替换已有管理员。</string>
+    <string name="checking_title">正在核验网络</string>
+    <string name="checking_hint">请在工作资料中授权 Root。核验通过前，Cage 暂停添加和启动应用。</string>
+    <string name="changing_title">正在更新网络</string>
+    <string name="changing_hint">正在核验 IPv4 与 IPv6 规则。</string>
+    <string name="checking_short">核验中</string>
+</resources>

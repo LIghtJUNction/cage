@@ -1,0 +1,13 @@
+<resources>
+    <string name="mount_profile">请在 Cage 管理的工作资料中挂载目录。</string>
+    <string name="mount_local">请选择工作资料中本机存储的子目录。不能挂载云盘、其他资料或 Cage 自己的目录。</string>
+    <string name="mount_permission">无法取得所选权限。请检查目录是否可用，或改用只读挂载。</string>
+    <string name="mount_invalid_name">目录名称需为 1 至 48 个字符，不能包含路径分隔符或控制字符。</string>
+    <string name="mount_duplicate">名称已使用，或所选目录与现有挂载重叠。</string>
+    <string name="mount_save_failed">无法保留目录授权，请重新选择。</string>
+    <string name="mount_remove_failed">卸载时遇到错误，请刷新并检查目录授权。</string>
+    <string name="mount_unavailable">目录不可用或操作未获授权。</string>
+    <string name="mount_title">Cage · %1$s</string>
+    <string name="mount_rw_summary">可读取、创建和修改</string>
+    <string name="mount_ro_summary">只读</string>
+</resources>

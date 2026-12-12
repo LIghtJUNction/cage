@@ -1,0 +1,26 @@
+// Package a PIE as a native library so PackageManager extracts it into its
+// read-only install directory. Never execute files from app-writable storage.
+def version = '30.0.16248370'
+def os = System.getProperty('os.name').toLowerCase(Locale.ROOT)
+def host = os.startsWith('windows') ? 'windows' : os.startsWith('mac') ? 'darwin' : 'linux'
+def llvm = new File(android.sdkDirectory, "ndk/${version}/toolchains/llvm/prebuilt/${host}-x86_64/bin")
+def source = rootProject.file('native/bind.c')
+def output = layout.buildDirectory.dir('generated/cageMount/jniLibs').get().asFile
+def targets = ['arm64-v8a': 'aarch64-linux-android', 'x86_64': 'x86_64-linux-android']
+
+android.ndkVersion = version
+android.sourceSets.main.jniLibs.srcDir(output)
+targets.each { abi, triple ->
+    def binary = new File(output, "${abi}/libcage_mount.so")
+    def compiler = new File(llvm, host == 'windows' ? 'clang.exe' : 'clang')
+    def buildHelper = tasks.register("cageMount_${abi.replace('-', '_')}", Exec) {
+        inputs.file(source)
+        inputs.property('ndkVersion', version)
+        outputs.file(binary)
+        doFirst { binary.parentFile.mkdirs() }
+        commandLine compiler, "--target=${triple}30", '-std=c17', '-Wall', '-Wextra', '-Werror',
+                '-Os', '-D_FORTIFY_SOURCE=2', '-fstack-protector-strong', '-fPIE', '-pie',
+                '-Wl,-z,relro,-z,now,-z,max-page-size=16384', source, '-o', binary
+    }
+    tasks.named('preBuild').configure { dependsOn(buildHelper) }
+}
